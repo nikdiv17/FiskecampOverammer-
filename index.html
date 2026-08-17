@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Överammer Fiskecamp — Flugfiske i hjärtat av Jämtland</title>
+<meta name="description" content="Ett litet flugfiskecamp vid Ammerån i Jämtland. Öring och harr, stugor vid vattnet, bastu och personlig guidning under de ljusa sommarnätterna.">
+<meta property="og:title" content="Överammer Fiskecamp — Ammerån, Jämtland">
+<meta property="og:description" content="Stugor vid Ammerån, flugfiske efter öring och harr, bastu och guidning under midnattssolen.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&amp;family=Mulish:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Mulish',system-ui,sans-serif;color:#20302a;background:#f4f1ea;-webkit-font-smoothing:antialiased;line-height:1.6}
+  a{color:#2f7d78;text-decoration:none}
+  a:hover{color:#215653}
+  input,textarea,button{font-family:inherit}
+  ::selection{background:#bf5a3b;color:#fff}
+  input[type=number]{-moz-appearance:textfield}
+  input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{opacity:.55;filter:invert(1) hue-rotate(120deg);height:22px;margin-left:6px;cursor:pointer;transition:opacity .15s}
+  input[type=number]:hover::-webkit-inner-spin-button{opacity:1}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  @keyframes popIn{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+  @media (max-width:900px){
+    [style*="156px"]{padding-left:32px!important;padding-right:32px!important}
+    h1{font-size:44px!important;line-height:1.05!important}
+  }
+  @media (max-width:600px){
+    [style*="156px"]{padding-left:18px!important;padding-right:18px!important}
+    h1{font-size:34px!important}
+    h1,h2{width:auto!important;max-width:100%!important;height:auto!important}
+    section [style*="min-height: clamp(560px"], section [style*="min-height:clamp(560px"]{min-height:auto!important;padding-top:56px!important;padding-bottom:56px!important}
+    .desk-nav{display:none!important}
+    .desk-book{padding:0 16px!important;font-size:14px!important}
+    header > div{padding-left:16px!important;padding-right:16px!important;gap:12px!important;flex-wrap:nowrap!important}
+    .hero-cta{flex-direction:column!important;height:auto!important}
+    .hero-cta a{width:100%!important}
+    .hero-sub{width:100%!important;max-width:100%!important;height:auto!important}
+    .cabin-cta{width:100%!important}
+    .cabin-cta{flex:1 0 100%!important}
+    .send-cta{align-self:stretch!important;width:100%!important}
+  }
+</style>
+</helmet>
+<div style="overflow-x:hidden">
+
+<!-- ===== ANNOUNCEMENT / SCARCITY BAR ===== -->
+<div style="background:#172723;color:#e2ede7;font-size:13.5px;letter-spacing:.3px">
+  <div style="max-width:none;margin:0;padding:10px 156px;display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;text-align:center">
+    <span style="display:inline-flex;align-items:center;gap:8px"><span style="width:7px;height:7px;border-radius:999px;background:#e8a06b;display:inline-block"></span>{{ t.bar_text }}</span>
+    <a href="#contact" style="color:#f6c9a8;font-weight:700;text-decoration:underline;text-underline-offset:3px">{{ t.bar_cta }} →</a>
+  </div>
+</div>
+
+<!-- ===== HEADER ===== -->
+<header style="position:sticky;top:0;z-index:50;background:rgba(23,39,35,0.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,0.08)">
+  <div style="max-width: none; margin: 0 auto; padding: 14px 156px; display: flex; align-items: center; justify-content: space-between; gap: 30px; flex-wrap: wrap; height: 63px; width: 100%">
+    <a href="#top" style="display:flex;flex-direction:column;line-height:1.05;color:#f4f1ea">
+      <span style="font-family:'Newsreader',serif;font-size:22px;font-weight:500;letter-spacing:1px">Överammer</span>
+      <span style="font-size:10px;letter-spacing:5px;color:#8fb9b0;text-transform:uppercase">Fiskecamp · Ammerån</span>
+    </a>
+    <nav class="desk-nav" style="display:flex;align-items:center;gap:clamp(10px,1.6vw,28px);flex-wrap:wrap;justify-content:center">
+      <a href="#about" style="color: #d7e2dc; font-size: 16px; letter-spacing: .3px; font-weight: 700">{{ t.nav_about }}</a>
+      <a href="#stay" style="color: #d7e2dc; font-size: 16px; letter-spacing: .3px; font-weight: 700">{{ t.nav_stay }}</a>
+      <a href="#fishing" style="color: #d7e2dc; font-size: 16px; letter-spacing: .3px; font-weight: 700">{{ t.nav_fishing }}</a>
+      <a href="#gallery" style="color: #d7e2dc; font-size: 16px; letter-spacing: .3px; font-weight: 700">{{ t.nav_gallery }}</a>
+      <a href="#contact" style="color: #d7e2dc; font-size: 16px; letter-spacing: .3px; font-weight: 700">{{ t.nav_contact }}</a>
+    </nav>
+    <div style="display:flex;align-items:center;gap:14px">
+      <div style="display:flex;border:1px solid rgba(255,255,255,0.22);border-radius:999px;overflow:hidden">
+        <button onClick="{{ setSv }}" style="{{ svBtnStyle }}">SV</button>
+        <button onClick="{{ setEn }}" style="{{ enBtnStyle }}">EN</button>
+      </div>
+      <a href="#contact" class="desk-book" style="display: inline-flex; align-items: center; justify-content: center; height: 27px; padding: 0 20px; background: #bf5a3b; color: #fff; border-radius: 999px; font-size: 14px; font-weight: 700; letter-spacing: .2px; white-space: nowrap; overflow: visible; opacity: 1">{{ t.nav_book }}</a>
+      <button onClick="{{ toggleMenu }}" class="mob-burger" aria-label="Menu" style="display:none;flex-direction:column;justify-content:center;gap:5px;width:34px;height:42px;background:none;border:none;cursor:pointer;padding:0"><span style="display:block;height:2px;background:#f4f1ea;border-radius:2px"></span><span style="display:block;height:2px;background:#f4f1ea;border-radius:2px"></span><span style="display:block;height:2px;background:#f4f1ea;border-radius:2px"></span></button>
+    </div>
+  </div>
+  <sc-if value="{{ mobMenu }}" hint-placeholder-val="{{ false }}">
+    <nav class="mob-menu" style="display:flex;flex-direction:column;gap:2px;padding:8px 18px 18px;border-top:1px solid rgba(255,255,255,0.08)">
+      <a href="#about" onClick="{{ closeMenu }}" style="color:#d7e2dc;font-size:17px;font-weight:700;padding:12px 0">{{ t.nav_about }}</a>
+      <a href="#stay" onClick="{{ closeMenu }}" style="color:#d7e2dc;font-size:17px;font-weight:700;padding:12px 0">{{ t.nav_stay }}</a>
+      <a href="#fishing" onClick="{{ closeMenu }}" style="color:#d7e2dc;font-size:17px;font-weight:700;padding:12px 0">{{ t.nav_fishing }}</a>
+      <a href="#gallery" onClick="{{ closeMenu }}" style="color:#d7e2dc;font-size:17px;font-weight:700;padding:12px 0">{{ t.nav_gallery }}</a>
+      <a href="#contact" onClick="{{ closeMenu }}" style="color:#d7e2dc;font-size:17px;font-weight:700;padding:12px 0">{{ t.nav_contact }}</a>
+      <a href="#contact" onClick="{{ closeMenu }}" style="margin-top:8px;display:inline-flex;align-items:center;justify-content:center;height:46px;background:#bf5a3b;color:#fff;border-radius:999px;font-size:16px;font-weight:700">{{ t.nav_book }}</a>
+    </nav>
+  </sc-if>
+</header>
+
+<!-- ===== HERO ===== -->
+<section id="top" style="position:relative;background:#2c3a31">
+  <!-- TODO: zameniti pravom atmosfericnom slikom/video reke Ammeran u sumrak / midnight sun -->
+  <div style="position:absolute;inset:0;background:#14211a url('hero.jpg') center/cover no-repeat"></div>
+  <div style="position:absolute;inset:0;background:linear-gradient(200deg,rgba(20,30,24,0.18) 0%,rgba(20,30,24,0.42) 50%,rgba(20,30,24,0.85) 100%)"></div>
+  <div style="position:absolute;top:14px;left:50%;transform:translateX(-50%);font-family:ui-monospace,monospace;font-size:11px;letter-spacing:1px;color:rgba(255,255,255,0.25);text-transform:uppercase"></div>
+  
+<div style="position: relative; max-width: none; margin: 0; padding: clamp(72px,10vw,120px) 156px; display: flex; align-items: center; justify-content: flex-start; min-height: clamp(560px,82vh,860px)">
+    
+  <div style="max-width:640px;text-align:left">
+      <p style="font-family: ui-monospace,monospace; font-size: 16px; letter-spacing: 4px; text-transform: uppercase; color: #7fc0b6; margin-bottom: 22px">{{ t.hero_eyebrow }}</p>
+      <h1 style="font-family: 'Newsreader',serif; color: #f6f2e9; font-size: clamp(40px,6.5vw,80px); line-height: 81.25px; font-weight: 500; text-wrap: balance">{{ t.hero_title }}</h1>
+      <p class="hero-sub" style="color: #cfdcd4; font-size: 16px; margin-top: 24px; max-width: 520px; font-weight: 300; width: 420px; height: 69px">{{ t.hero_sub }}</p>
+      <div class="hero-cta" style="display: flex; gap: 16px; flex-wrap: wrap; justify-content: flex-start; margin-top: 52px; height: 48px; width: 100%">
+        <a href="#contact" style="display: inline-flex; align-items: center; justify-content: center; height: 48px; padding: 0 32px; background: #bf5a3b; color: #fff; border-radius: 999px; font-size: 16px; font-weight: 700; letter-spacing: .3px; white-space: nowrap; width: auto">{{ t.hero_cta1 }}</a>
+        <a href="#stay" style="display: inline-flex; align-items: center; justify-content: center; height: 48px; padding: 0 32px; border: 1px solid rgba(255,255,255,0.3); color: #BF5A3B; border-radius: 999px; font-size: 16px; font-weight: 700; white-space: nowrap; width: auto; background-color: #F6F2E9">{{ t.hero_cta2 }}</a>
+      </div>
+    </div></div></section>
+
+<!-- ===== VALUE PROPS STRIP ===== -->
+<section data-fade="" style="opacity: 0; transform: translateY(20px); transition: opacity .7s ease,transform .7s ease; color: #eef3ef; padding: clamp(72px,10vw,120px) 156px; background-color: #19221C">
+  <div style="max-width:none;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:clamp(24px,3vw,40px)">
+    <sc-for list="{{ valueProps }}" as="v" hint-placeholder-count="4">
+      <div>
+        <div style="color:#7fc0b6">{{ v.iconSvg }}</div>
+        <h3 style="font-family: 'Newsreader',serif; font-size: 24px; font-weight: 500; color: #f6f2e9; margin-top: 12px">{{ v.title }}</h3>
+        <p style="font-size: 16px; color: #b8c8bd; margin-top: 8px; font-weight: 300">{{ v.text }}</p>
+      </div>
+    </sc-for>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section id="about" data-fade="" style="opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease;background:#f4f1ea;padding:clamp(72px,10vw,120px) 156px">
+  <div style="max-width:none;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:clamp(40px,5vw,80px);align-items:start">
+    <div style="position:relative">
+      <!-- TODO: zameniti fotografijom kampa / domacina pored reke -->
+      <img src="about-camp.jpg" alt="Aerial view of Överammer camp beside the Ammerån river" style="width:100%;max-width:420px;aspect-ratio:4/5;object-fit:cover;border-radius:16px;border:1px solid #ddd3c3;display:block">
+      
+    </div>
+    <div>
+      <p style="font-family: ui-monospace,monospace; font-size: 16px; letter-spacing: 3px; text-transform: uppercase; color: #2f7d78; margin-bottom: 16px">{{ t.about_eyebrow }}</p>
+      <h2 style="font-family: 'Newsreader',serif; font-size: clamp(32px,4.6vw,54px); line-height: 1.06; color: #20302a; font-weight: 500; width: 550px; height: 103px">{{ t.about_title }}</h2>
+      <p style="margin-top:24px;font-size:16px;color:#42504a">{{ t.about_p1 }}</p>
+      <p style="margin-top:18px;font-size:16px;color:#42504a">{{ t.about_p2 }}</p>
+      
+    </div>
+  </div>
+</section>
+
+<!-- ===== ACCOMMODATION (KEY SECTION) — alternating feature rows ===== -->
+<section id="stay" data-fade="" style="opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease;background:#1f342e;padding:clamp(72px,10vw,120px) 156px;color:#eef3ef">
+  <div style="max-width:none;margin:0">
+    <div style="max-width:660px;margin:0 auto;text-align:center">
+      <p style="font-family: ui-monospace,monospace; font-size: 16px; letter-spacing: 3px; text-transform: uppercase; color: #7fc0b6; margin-bottom: 16px">{{ t.stay_eyebrow }}</p>
+      <h2 style="font-family:'Newsreader',serif;font-size:clamp(32px,4.6vw,54px);line-height:1.06;color:#f6f2e9;font-weight:500">{{ t.stay_title }}</h2>
+      <p style="margin-top:24px;font-size:16px;color:#c3d2c9;font-weight:300">{{ t.stay_intro }}</p>
+    </div>
+
+    <!-- CABIN 1: image left -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:clamp(28px,4vw,56px);align-items:start;margin-top:64px">
+      <div style="position:relative">
+        <span style="position: absolute; top: 16px; left: 16px; z-index: 2; background: #bf5a3b; color: #fff; font-size: 12px; font-weight: 700; letter-spacing: .5px; padding: 6px 14px; border-radius: 999px; height: 27px; display: inline-flex; align-items: center; text-align: center">{{ cabin1.badge }}</span>
+        <!-- TODO: galerija pravih fotografija Stugan Öring -->
+        <div style="position:relative;aspect-ratio:16/11;border-radius:16px;overflow:hidden;background:#243a2d">{{ cabin1Slide }}</div>
+      </div>
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap">
+          <h3 style="font-family:'Newsreader',serif;font-size:30px;color:#f6f2e9;font-weight:500">{{ cabin1.name }}</h3>
+          <span style="font-size:14px;color:#8fb9b0">{{ cabin1.capacity }}</span>
+        </div>
+        <p style="margin-top:14px;font-size:16px;color:#bccabf;font-weight:300">{{ cabin1.desc }}</p>
+        <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:24px">
+          <div style="display:flex;align-items:baseline;gap:7px"><span style="font-family:'Newsreader',serif;font-size:27px;color:#e8a06b">{{ cabin1.price }}</span><span style="font-size: 13px; color: #8FB9B0">{{ t.stay_perNight }}</span></div>
+          <a href="#contact" class="cabin-cta" style="display: inline-flex; align-items: center; justify-content: center; height: 48px; padding: 0 32px; background: #bf5a3b; color: #fff; border-radius: 999px; font-size: 16px; font-weight: 700; letter-spacing: .3px; white-space: nowrap; width: 186px">{{ t.stay_check }}</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- CABIN 2: image right -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:clamp(28px,4vw,56px);align-items:start;margin-top:56px">
+      <div style="order:2">
+        <div style="position:relative">
+          <span style="position: absolute; top: 16px; left: 16px; z-index: 2; color: #BF5A3B; font-size: 12px; font-weight: 700; letter-spacing: .5px; padding: 6px 14px; border-radius: 999px; height: 27px; background-color: #F6F2E9; display: inline-flex; align-items: center; text-align: center">{{ cabin2.badge }}</span>
+          <!-- TODO: galerija pravih fotografija Stugan Harr -->
+          <div style="position:relative;aspect-ratio:16/11;border-radius:16px;overflow:hidden;background:#243a2d">{{ cabin2Slide }}</div>
+        </div>
+      </div>
+      <div style="order:1">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap">
+          <h3 style="font-family:'Newsreader',serif;font-size:30px;color:#f6f2e9;font-weight:500">{{ cabin2.name }}</h3>
+          <span style="font-size:14px;color:#8fb9b0">{{ cabin2.capacity }}</span>
+        </div>
+        <p style="margin-top:14px;font-size:16px;color:#bccabf;font-weight:300">{{ cabin2.desc }}</p>
+        <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:24px">
+          <div style="display:flex;align-items:baseline;gap:7px"><span style="font-family:'Newsreader',serif;font-size:27px;color:#e8a06b">{{ cabin2.price }}</span><span style="font-size: 13px; color: #8FB9B0">{{ t.stay_perNight }}</span></div>
+          <a href="#contact" class="cabin-cta" style="display: inline-flex; align-items: center; justify-content: center; height: 48px; padding: 0 32px; background: #bf5a3b; color: #fff; border-radius: 999px; font-size: 16px; font-weight: 700; letter-spacing: .3px; white-space: nowrap; width: 186px">{{ t.stay_check }}</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- AMENITIES -->
+  </div>
+</section>
+
+<!-- ===== FISHING ===== -->
+<section id="fishing" data-fade="" style="opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease;background:#f4f1ea;padding:clamp(72px,10vw,120px) 156px">
+  <div style="max-width:none;margin:0">
+    <div style="max-width:660px">
+      <p style="font-family: ui-monospace,monospace; font-size: 16px; letter-spacing: 3px; text-transform: uppercase; color: #2f7d78; margin-bottom: 16px">{{ t.fish_eyebrow }}</p>
+      <h2 style="font-family:'Newsreader',serif;font-size:clamp(32px,4.6vw,54px);line-height:1.06;color:#20302a;font-weight:500">{{ t.fish_title }}</h2>
+      <p style="margin-top:24px;font-size:16px;color:#42504a">{{ t.fish_intro }}</p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:16px;margin-top:44px">
+      <sc-for list="{{ fish }}" as="f" hint-placeholder-count="5">
+        <div style="background:#fff;border:1px solid #e4dccd;border-radius:14px;overflow:hidden">
+          <!-- TODO: zameniti pravom fotografijom ribe -->
+          <div style="aspect-ratio:4/3;overflow:hidden;background:repeating-linear-gradient(135deg,#e6ded0,#e6ded0 14px,#ece5da 14px,#ece5da 28px);display:flex;align-items:center;justify-content:center">
+            <sc-if value="{{ f.photo }}" hint-placeholder-val="{{ false }}">
+              <img src="{{ f.photo }}" alt="{{ f.en }}" style="width:100%;height:100%;object-fit:cover;display:block">
+            </sc-if>
+            <sc-if value="{{ f.noPhoto }}" hint-placeholder-val="{{ true }}">
+              <span style="font-family:ui-monospace,monospace;font-size:10.5px;color:#a99a83;letter-spacing:.5px">[ foto: {{ f.sv }} ]</span>
+            </sc-if>
+          </div>
+          <div style="padding:20px 22px">
+            <p style="font-family: 'Newsreader',serif; font-size: 24px; color: #20302a; font-weight: 500">{{ f.sv }}</p>
+            <p style="font-size: 16px; color: #2f7d78; letter-spacing: .5px; margin-top: 2px">{{ f.en }}</p>
+            <p style="font-size: 16px; color: #6f7b72; margin-top: 12px; font-weight: 300">{{ f.note }}</p>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:44px">
+      <div style="background:#1f342e;border-radius:16px;padding:34px;color:#eef3ef">
+        <h3 style="font-family:'Newsreader',serif;font-size:24px;font-weight:500;color:#f6f2e9">{{ t.fish_rulesTitle }}</h3>
+        <ul style="list-style:none;margin-top:18px;display:flex;flex-direction:column;gap:12px">
+          <sc-for list="{{ rules }}" as="r" hint-placeholder-count="3">
+            <li style="display:flex;gap:12px;font-size:15px;color:#c9d6cd;font-weight:300"><span style="color:#e8a06b">—</span><span>{{ r }}</span></li>
+          </sc-for>
+        </ul>
+      </div>
+      <div style="background:#2f7d78;border-radius:16px;padding:34px;color:#eaf5f3">
+        <h3 style="font-family:'Newsreader',serif;font-size:24px;font-weight:500;color:#fff">{{ t.fish_guideTitle }}</h3>
+        <p style="margin-top:16px;font-size:15px;color:#d3ede9;font-weight:300">{{ t.fish_guideText }}</p>
+        <h3 style="font-family:'Newsreader',serif;font-size:21px;font-weight:500;color:#fff;margin-top:26px">{{ t.fish_seasonTitle }}</h3>
+        <p style="margin-top:12px;font-size:15px;color:#d3ede9;font-weight:300">{{ t.fish_seasonText }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS (social proof) ===== -->
+<section data-fade="" style="opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease;background:#1b2b27;padding:clamp(72px,10vw,120px) 156px;color:#eef3ef">
+  <div style="max-width:none;margin:0">
+    <div style="text-align:center;max-width:600px;margin:0 auto">
+      <p style="font-family: ui-monospace,monospace; font-size: 16px; letter-spacing: 3px; text-transform: uppercase; color: #7fc0b6; margin-bottom: 14px">{{ t.test_eyebrow }}</p>
+      <h2 style="font-family:'Newsreader',serif;font-size:clamp(30px,4.4vw,50px);color:#f6f2e9;font-weight:500">{{ t.test_title }}</h2>
+    </div>
+    <!-- TODO: zameniti pravim recenzijama gostiju -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:52px">
+      <sc-for list="{{ testimonials }}" as="q" hint-placeholder-count="3">
+        <div style="background:#193029;border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:32px;display:flex;flex-direction:column">
+          <div style="color:#e8a06b;font-size:18px;letter-spacing:2px">★★★★★</div>
+          <p style="font-family: 'Newsreader',serif; font-style: normal; font-size: 16px; line-height: 1.5; color: #e6efe9; margin-top: 16px;flex:1">“{{ q.quote }}”</p>
+          <div style="display:flex;align-items:center;gap:12px;margin-top:22px">
+            <img src="{{ q.avatar }}" alt="{{ q.name }}" style="flex:none;width:44px;height:44px;border-radius:999px;object-fit:cover">
+            <span style="font-size:14px;color:#8fb9b0;line-height:1.3"><strong style="display:block;color:#dbe6df;font-weight:700;font-size:15px">{{ q.name }}</strong>{{ q.meta }}</span>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GALLERY ===== -->
+<section id="gallery" data-fade="" style="opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease;background:#eae4d8;padding:clamp(72px,10vw,120px) 156px">
+  <div style="max-width:none;margin:0">
+    <div style="text-align:center;margin-bottom:48px">
+      <p style="font-family: ui-monospace,monospace; font-size: 16px; letter-spacing: 3px; text-transform: uppercase; color: #2f7d78; margin-bottom: 14px">{{ t.gal_eyebrow }}</p>
+      <h2 style="font-family:'Newsreader',serif;font-size:clamp(28px,4.4vw,48px);color:#20302a;font-weight:500">{{ t.gal_title }}</h2>
+    </div>
+    <!-- TODO: zameniti pravim fotografijama (reka, kucice, bastu, ulov, priroda, svetla noc) -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px">
+      <sc-for list="{{ gallery }}" as="g" hint-placeholder-count="6">
+        <div style="position:relative;aspect-ratio:1/1;border-radius:12px;overflow:hidden;border:1px solid #d3c9b7;background:repeating-linear-gradient(135deg,#ddd4c4,#ddd4c4 15px,#e4dccd 15px,#e4dccd 30px)">
+          <sc-if value="{{ g.photo }}" hint-placeholder-val="{{ false }}">
+            <img src="{{ g.photo }}" alt="{{ g.label }}" onClick="{{ g.open }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;cursor:zoom-in">
+          </sc-if>
+          <sc-if value="{{ g.noPhoto }}" hint-placeholder-val="{{ true }}">
+            <span style="position:absolute;left:16px;bottom:16px;font-family:ui-monospace,monospace;font-size:11px;color:#a2947d;letter-spacing:.5px">{{ g.label }}</span>
+          </sc-if>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<!-- ===== LOCATION ===== -->
+<section id="location" data-fade="" style="opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease;background:#f4f1ea;padding:clamp(72px,10vw,120px) 156px">
+  <div style="max-width:none;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:clamp(32px,4vw,56px);align-items:start">
+    <div>
+      <p style="font-family: ui-monospace,monospace; font-size: 16px; letter-spacing: 3px; text-transform: uppercase; color: #2f7d78; margin-bottom: 16px">{{ t.loc_eyebrow }}</p>
+      <h2 style="font-family:'Newsreader',serif;font-size:clamp(30px,4.4vw,48px);line-height:1.08;color:#20302a;font-weight:500">{{ t.loc_title }}</h2>
+      <p style="margin-top:24px;font-size:16px;color:#42504a;font-weight:300">{{ t.loc_text }}</p>
+      <div style="margin-top:24px;display:flex;flex-direction:column;gap:10px">
+        <p style="font-size:15px;color:#42504a"><strong style="color:#20302a">Överammer</strong> · Ammeråns dalgång, Jämtland</p>
+        <p style="font-size:15px;color:#6f7b72">Överammer 163, 844 95 Stugun, Sweden</p>
+      </div>
+    </div>
+    <!-- Google Maps embed: Överammer 163, 844 95 Stugun, Sweden -->
+    <iframe title="Överammer 163, 844 95 Stugun, Sweden" src="https://maps.google.com/maps?q=%C3%96verammer%20163%2C%20844%2095%20Stugun%2C%20Sweden&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="width:100%;aspect-ratio:4/3;border:1px solid #d6ccba;border-radius:16px;display:block"></iframe>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact" data-fade="" style="opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease;background:#1b2b27;padding:clamp(72px,10vw,120px) 156px;color:#eef3ef">
+  <div style="max-width:none;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:clamp(36px,5vw,64px)">
+    <div>
+      <p style="font-family: ui-monospace,monospace; font-size: 16px; letter-spacing: 3px; text-transform: uppercase; color: #7fc0b6; margin-bottom: 16px">{{ t.con_eyebrow }}</p>
+      <h2 style="font-family:'Newsreader',serif;font-size:clamp(32px,4.6vw,54px);line-height:1.06;color:#f6f2e9;font-weight:500">{{ t.con_title }}</h2>
+      <p style="margin-top:24px;font-size:16px;color:#c3d2c9;font-weight:300">{{ t.con_intro }}</p>
+      <div style="margin-top:32px;display:flex;flex-direction:column;gap:16px">
+        <!-- TODO: pravi kontakt podaci vlasnika -->
+        <a href="tel:+46760497327" style="display:flex;align-items:center;gap:12px;color:#dbe6df;font-size:16px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7fc0b6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5C4 4.7 4.7 4 5.5 4h2.2c.6 0 1.1.4 1.3 1l1 3.1c.1.5 0 1-.4 1.3l-1.4 1.1a12 12 0 0 0 5.3 5.3l1.1-1.4c.3-.4.8-.5 1.3-.4l3.1 1c.6.2 1 .7 1 1.3v2.2c0 .8-.7 1.5-1.5 1.5A16 16 0 0 1 4 5.5z"/></svg> <span>+46760497327</span></a>
+        <a href="https://www.instagram.com/overammersfiskecamp/" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:12px;color:#dbe6df;font-size:16px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7fc0b6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.1" fill="#7fc0b6" stroke="none"/></svg> <span>@overammersfiskecamp</span></a>
+      </div>
+      <p style="margin-top:28px;font-size:14px;color:#7fc0b6;font-weight:300">{{ t.con_response }}</p>
+    </div>
+    <div>
+      <sc-if value="{{ submitted }}" hint-placeholder-val="{{ false }}">
+        <div style="background:#1f342e;border:1px solid rgba(127,192,182,0.3);border-radius:16px;padding:40px;text-align:center;height:100%;display:flex;flex-direction:column;justify-content:center">
+          <div style="width:38px;height:38px;border-radius:999px;border:2px solid #7fc0b6;display:flex;align-items:center;justify-content:center;margin:0 auto"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#7fc0b6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div>
+          <h3 style="font-family:'Newsreader',serif;font-size:26px;color:#f6f2e9;margin-top:16px;font-weight:500">{{ t.con_thanksTitle }}</h3>
+          <p style="margin-top:12px;color:#c3d2c9;font-weight:300">{{ t.con_thanksText }}</p>
+        </div>
+      </sc-if>
+      <sc-if value="{{ notSubmitted }}" hint-placeholder-val="{{ true }}">
+        <!-- TODO: povezati submit sa Formspree / backend servisom -->
+        <form onSubmit="{{ submit }}" style="background:#193029;border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:clamp(24px,4vw,38px);display:flex;flex-direction:column;gap:16px">
+          <input value="{{ fName }}" onChange="{{ upName }}" placeholder="{{ t.con_name }}" required="" style="background:#14231f;border:1px solid rgba(255,255,255,0.14);border-radius:10px;padding:14px 16px;color:#eef3ef;font-size:15px">
+          <input type="email" value="{{ fEmail }}" onChange="{{ upEmail }}" placeholder="{{ t.con_email }}" required="" style="background:#14231f;border:1px solid rgba(255,255,255,0.14);border-radius:10px;padding:14px 16px;color:#eef3ef;font-size:15px">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px">
+            <div style="position:relative">
+              <input value="{{ fDates }}" onFocus="{{ openCal }}" onClick="{{ openCal }}" readonly placeholder="{{ t.con_dates }}" style="background:#14231f;border:1px solid rgba(255,255,255,0.14);border-radius:10px;padding:14px 16px;color:#eef3ef;font-size:15px;width:100%;cursor:pointer">
+              <sc-if value="{{ showCal }}" hint-placeholder-val="{{ false }}">
+                <div style="position:absolute;z-index:20;top:calc(100% + 8px);left:0;width:296px;max-width:88vw;background:#1f342e;border:1px solid rgba(255,255,255,0.14);border-radius:14px;padding:16px;box-shadow:0 18px 44px rgba(0,0,0,0.4)">
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+                    <span style="font-family:'Newsreader',serif;font-size:18px;color:#f6f2e9">{{ calTitle }}</span>
+                    <button type="button" onClick="{{ closeCal }}" aria-label="Close" style="background:none;border:none;color:#8fb0a2;font-size:20px;line-height:1;cursor:pointer">×</button>
+                  </div>
+                  <p style="font-family:ui-monospace,monospace;font-size:10px;letter-spacing:.5px;color:#7fa093;text-transform:uppercase;margin-bottom:10px">{{ calHint }}</p>
+                  <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:6px">
+                    <sc-for list="{{ calWeekdays }}" as="w" hint-placeholder-count="7">
+                      <span style="text-align:center;font-family:ui-monospace,monospace;font-size:10px;letter-spacing:.5px;color:#7fa093;text-transform:uppercase">{{ w }}</span>
+                    </sc-for>
+                  </div>
+                  <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px">
+                    <sc-for list="{{ calCells }}" as="c" hint-placeholder-count="35">
+                      <button type="button" onClick="{{ c.pick }}" disabled="{{ c.empty }}" style="{{ c.style }}">{{ c.label }}</button>
+                    </sc-for>
+                  </div>
+                </div>
+              </sc-if>
+            </div>
+            <input type="number" min="1" value="{{ fGuests }}" onChange="{{ upGuests }}" placeholder="{{ t.con_guests }}" style="background:#14231f;border:1px solid rgba(255,255,255,0.14);border-radius:10px;padding:14px 16px;color:#eef3ef;font-size:15px;width:100%">
+          </div>
+          <textarea value="{{ fMessage }}" onChange="{{ upMessage }}" placeholder="{{ t.con_message }}" rows="4" style="background:#14231f;border:1px solid rgba(255,255,255,0.14);border-radius:10px;padding:14px 16px;color:#eef3ef;font-size:15px;resize:vertical"></textarea>
+          <button type="submit" class="send-cta" style="display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;height:48px;padding:0 32px;background:#bf5a3b;color:#fff;border:none;border-radius:999px;font-size:15px;font-weight:700;cursor:pointer;letter-spacing:.3px;white-space:nowrap"><span>{{ t.con_send }}</span></button>
+        </form>
+      </sc-if>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer style="background:#172723;padding:clamp(72px,10vw,120px) 156px;color:#8fa398">
+  <div style="max-width:none;margin:0;display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center">
+    <div>
+      <p style="font-family:'Newsreader',serif;font-size:22px;color:#d7e2dc">Överammer Fiskecamp</p>
+      <p style="font-size:13px;margin-top:6px">{{ t.foot_tag }}</p>
+    </div>
+    <div style="display:flex;gap:22px;flex-wrap:wrap">
+      <a href="#about" style="color:#8fa398;font-size:14px">{{ t.nav_about }}</a>
+      <a href="#stay" style="color:#8fa398;font-size:14px">{{ t.nav_stay }}</a>
+      <a href="#fishing" style="color:#8fa398;font-size:14px">{{ t.nav_fishing }}</a>
+      <a href="#contact" style="color:#8fa398;font-size:14px">{{ t.nav_contact }}</a>
+      <a href="https://www.instagram.com/overammersfiskecamp/" target="_blank" rel="noopener" style="color:#8fa398;font-size:14px">Instagram</a>
+    </div>
+  </div>
+  <p style="max-width:1180px;margin:28px auto 0;font-size:12px;color:#5f7168;border-top:1px solid rgba(255,255,255,0.06);padding-top:20px">© 2026 Överammer Fiskecamp · {{ t.foot_rights }}</p>
+</footer>
+
+<!-- ===== LIGHTBOX ===== -->
+<sc-if value="{{ lightbox }}" hint-placeholder-val="{{ false }}">
+  <div onClick="{{ closeLightbox }}" style="position:fixed;inset:0;z-index:90;background:rgba(18,29,23,0.92);display:flex;align-items:center;justify-content:center;padding:clamp(16px,4vw,56px);cursor:zoom-out">
+    <span style="position:absolute;top:22px;right:26px;color:#f4f1ea;font-size:34px;line-height:1;cursor:pointer">×</span>
+    <img src="{{ lightbox }}" alt="" style="max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,0.5)">
+  </div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { lang: 'en', form: { name:'', email:'', dates:'', guests:'', message:'' }, submitted:false, slide:0, cab1:0, cab2:0, lightbox:null, showCal:false, rangeStart:null, rangeEnd:null };
+
+  componentDidMount(){    this._slideTimer = setInterval(()=> this.setState(s=>({ slide: s.slide + 1 })), 3500);
+    const els = Array.from(document.querySelectorAll('[data-fade]'));
+    if(!('IntersectionObserver' in window)){ els.forEach(e=>{e.style.opacity=1;e.style.transform='none';}); return; }
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(en=>{ if(en.isIntersecting){ en.target.style.opacity=1; en.target.style.transform='none'; io.unobserve(en.target); } });
+    }, { threshold:0.1, rootMargin:'0px 0px -60px 0px' });
+    els.forEach(e=>io.observe(e));
+  }
+
+  componentWillUnmount(){ if(this._slideTimer) clearInterval(this._slideTimer); }
+
+  carousel(list, active, go){
+    const h = React.createElement;
+    const n = list.length;
+    const arrow = (dir, onClick, sym) => h('button', { onClick, 'aria-label':dir, style:{ position:'absolute', top:'50%', [dir]:'16px', transform:'translateY(-50%)', zIndex:3, width:'40px', height:'40px', borderRadius:'999px', border:'none', background:'#fff', color:'#bf5a3b', fontSize:'22px', lineHeight:'1', cursor:'pointer', boxShadow:'0 2px 8px rgba(0,0,0,0.25)', padding:0, display:'flex', alignItems:'center', justifyContent:'center' } }, h('span', { style:{ display:'block', marginTop:'-2px' } }, sym));
+    return h('div', { style:{ position:'absolute', inset:0 } }, [
+      ...list.map((src,i)=> h('img', { key:i, src, alt:'Överammer Fiskecamp', style:{ position:'absolute', inset:0, width:'100%', height:'100%', objectFit:'cover', opacity:i===active?1:0, transition:'opacity .6s ease', filter:'contrast(1.07) saturate(1.1) brightness(1.02)' } })),
+      arrow('left', go((active-1+n)%n), '‹'),
+      arrow('right', go((active+1)%n), '›'),
+      h('div', { key:'dots', style:{ position:'absolute', left:0, right:0, bottom:'16px', display:'flex', gap:'9px', justifyContent:'center', zIndex:3 } },
+        list.map((_,i)=> h('button', { key:i, onClick:go(i), 'aria-label':'slide '+(i+1), style:{ width:i===active?'26px':'11px', height:'11px', borderRadius:'999px', border:'1px solid rgba(0,0,0,0.15)', padding:0, cursor:'pointer', background:i===active?'#fff':'rgba(255,255,255,0.6)', boxShadow:'0 1px 4px rgba(0,0,0,0.35)', transition:'width .3s ease' } })))
+    ]);
+  }
+
+  slideEl(list, active){
+    return React.createElement('div', { style:{ position:'absolute', inset:0 } },
+      list.map((src,i)=> React.createElement('img', { key:i, src, alt:'Överammer Fiskecamp', style:{ position:'absolute', inset:0, width:'100%', height:'100%', objectFit:'cover', opacity: i===active?1:0, transition:'opacity 1s ease' } })));
+  }
+
+  setLang = (l) => () => this.setState({ lang:l });
+  openLightbox = (src) => () => this.setState({ lightbox: src });
+  closeLightbox = () => this.setState({ lightbox: null });
+  openCal = () => this.setState({ showCal:true });
+  closeCal = () => this.setState({ showCal:false });
+  toggleMenu = () => this.setState(s=>({ mobMenu:!s.mobMenu }));
+  closeMenu = () => this.setState({ mobMenu:false });
+  pickDay = (d) => () => this.setState(s=>{
+    let { rangeStart, rangeEnd } = s;
+    if(rangeStart==null || (rangeStart!=null && rangeEnd!=null)){ rangeStart=d; rangeEnd=null; }
+    else if(d<rangeStart){ rangeStart=d; }
+    else { rangeEnd=d; }
+    const txt = rangeEnd!=null ? ('August '+rangeStart+'–'+rangeEnd+', 2026') : ('August '+rangeStart+', 2026');
+    return { rangeStart, rangeEnd, form:{...s.form, dates:txt}, showCal: rangeEnd!=null ? false : true };
+  });
+  up = (k) => (e) => { const v = e.target.value; this.setState(s=>({ form:{...s.form, [k]:v } })); };
+  submit = (e) => { e.preventDefault(); window.open('https://ig.me/m/overammersfiskecamp', '_blank', 'noopener'); this.setState({ submitted:true }); };
+
+  renderVals(){
+    const lang = this.state.lang;
+    const SV = {
+      nav_about:'Om oss', nav_stay:'Boende', nav_fishing:'Fisket', nav_gallery:'Galleri', nav_contact:'Kontakt', nav_book:'Boka nu',
+      bar_text:'Sommarsäsongen 2026 öppnar vid midsommar — begränsat antal veckor kvar', bar_cta:'Säkra din vecka',
+      hero_eyebrow:'Ammeråns dalgång · Jämtland', hero_title:'Din ro vid Ammeråns strand',
+      hero_sub:'Ett litet flugfiskecamp mitt i den jämtländska vildmarken, gjort för flugfiskaren. Stugor vid vattnet och långa, ljusa sommarnätter vid ån.',
+      hero_cta1:'Boka din tid', hero_cta2:'Se stugorna',
+      card_kicker:'Sommaren 2026', card_title:'Boka din vecka',
+      card_l1:'Begränsat antal veckor i sommar', card_l2:'Guidning & bastu kan bokas till', card_l3:'Svar inom 24 timmar',
+      card_cta:'Skicka förfrågan', card_note:'Ingen förpliktelse',
+      about_eyebrow:'Om oss', about_title:'Ett camp med ån som granne', about_badge:'Sista timmerflottningen skedde här på 1960-talet.',
+      about_p1:'Vi driver ett litet, personligt flugfiskecamp precis vid Ammerån. Här är det stillheten, strömmarna och fisket som styr takten — inga folkmassor, bara du, ån och skogen runt omkring.',
+      about_p2:'Överammer är gjort för den hängivna flugfiskaren — den som söker tystnaden, strömmarna och tiden vid ån utan brådska. Värden tar emot varje gäst personligen och delar gärna med sig av platsens bästa platser.',
+      about_history:'”Ammerån flottades med timmer ända in på 1960-talet — den historien lever kvar i vattnet och i stämningen på platsen.”',
+      stay_eyebrow:'Boende', stay_title:'Två stugor vid vattnet', stay_perNight:'/ natt',
+      stay_intro:'Våra två stugor ligger nära ån med utsikt över vattnet. Enkla, ombonade och byggda för den som vill vakna till forsens ljud.',
+      stay_check:'Kontrollera tillgänglighet', stay_amenTitle:'Det här ingår för gästerna',
+      fish_eyebrow:'Flugfisket', fish_title:'Flugfiske efter öring och harr',
+      fish_intro:'Här handlar allt om flugfiske. Ammerån är känd för sin öring och harr, och uppe i fjällens klara tjärnar väntar öring och röding. En destination för dig som lever för strömmande vatten och torrflugan.',
+      fish_rulesTitle:'Regler & tillstånd', fish_guideTitle:'Guidning ingår',
+      fish_guideText:'Värden tar dig till de bästa och mest beprövade platserna längs ån — perfekt för dig som fiskar Ammerån för första gången.',
+      fish_seasonTitle:'Säsong', fish_seasonText:'Bäst under sommaren, när midnattssolen låter dig fiska långt in på natten. Flugfiskesträckan öppnar kring midsommar.',
+      test_eyebrow:'Gästernas ord', test_title:'Röster från ån',
+      sauna_eyebrow:'Bastu & vila', sauna_title:'Värmen efter en dag vid ån',
+      sauna_text:'Efter timmar i vattnet finns inget bättre än bastun. Sätt dig ner, känn värmen sprida sig och blicka ut över kvällsljuset.',
+      sauna_note:'Bastun bokas i samband med din vistelse — hör av dig så ordnar vi det.',
+      occ_eyebrow:'Särskilda tillfällen', occ_title:'Något extra att fira?',
+      occ_text:'Vill du fira en födelsedag, ett jubileum eller samla en mindre grupp för en utflykt? Vi ordnar tillagade måltider och små tillställningar — allt bokas i förväg.',
+      occ_cta:'Hör av dig',
+      gal_eyebrow:'Galleri', gal_title:'Livet vid Ammerån',
+      loc_eyebrow:'Hitta hit', loc_title:'Så tar du dig till oss',
+      loc_text:'Från Sundsvall kör du E14 och sedan väg 86/87 mot Bispgården och Hammarstrand. Sista biten tar dig ner i Ammeråns dalgång till Överammer.',
+      con_eyebrow:'Kontakt & bokning', con_title:'Skicka en förfrågan',
+      con_intro:'Berätta vilka datum du är intresserad av och hur många ni är, så återkommer vi med tillgänglighet och pris.',
+      con_response:'Vi svarar inom 24 timmar — utan förpliktelse.',
+      con_name:'Namn', con_email:'E-post', con_dates:'Önskade datum', con_guests:'Antal gäster', con_message:'Meddelande', con_send:'Skicka förfrågan',
+      con_thanksTitle:'Tack för din förfrågan!', con_thanksText:'Vi hör av oss inom 24 timmar.',
+      foot_tag:'Flugfiske vid Ammerån, i harmoni med naturen.', foot_rights:'Alla rättigheter förbehållna.',
+      quick:'Kontakta oss'
+    };
+    const EN = {
+      nav_about:'About', nav_stay:'Stay', nav_fishing:'Fishing', nav_gallery:'Gallery', nav_contact:'Contact', nav_book:'Book now',
+      bar_text:'Summer season 2026 opens at midsummer — limited weeks remaining', bar_cta:'Secure your week',
+      hero_eyebrow:'Ammerån valley · Jämtland', hero_title:'Your calm by the Ammerån river',
+      hero_sub:'A small fly-fishing camp deep in the Jämtland wilderness, made for the fly fisher. Cabins by the water and long, light summer nights on the river.',
+      hero_cta1:'Book your stay', hero_cta2:'See the cabins',
+      card_kicker:'Summer 2026', card_title:'Book your week',
+      card_l1:'A limited number of weeks this summer', card_l2:'Guiding & sauna can be added', card_l3:'Reply within 24 hours',
+      card_cta:'Send an enquiry', card_note:'No obligation',
+      about_eyebrow:'About us', about_title:'A camp with the river as its neighbour', about_badge:'The last timber float passed here in the 1960s.',
+      about_p1:'We run a small, personal fly-fishing camp right on the banks of the Ammerån. Here the pace is set by stillness, the currents and the fishing — no crowds, just you, the river and the forest around it.',
+      about_p2:'Överammer is made for the dedicated fly fisher — the one who seeks the stillness, the currents and unhurried time on the river. Your host welcomes every guest in person and gladly shares the best water on the place.',
+      about_history:'”The Ammerån was used to float timber right into the 1960s — that history still lives in the water and in the spirit of the place.”',
+      stay_eyebrow:'Accommodation', stay_title:'Two cabins by the water', stay_perNight:'/ night',
+      stay_intro:'Our two cabins sit close to the river with views over the water. Simple, cosy and built for those who want to wake to the sound of the rapids.',
+      stay_check:'Check availability', stay_amenTitle:'What’s included for guests',
+      fish_eyebrow:'The fly fishing', fish_title:'Fly fishing for trout and grayling',
+      fish_intro:'This is all about fly fishing. The Ammerån is known for its brown trout and grayling, and up in the clear mountain tarns trout and arctic char await. A destination for those who live for moving water and the dry fly.',
+      fish_rulesTitle:'Rules & permits', fish_guideTitle:'Guiding included',
+      fish_guideText:'Your host takes you to the best, most proven spots along the river — perfect if you’re fishing the Ammerån for the first time.',
+      fish_seasonTitle:'Season', fish_seasonText:'Best in summer, when the midnight sun lets you fish late into the night. The fly-only stretch opens around midsummer.',
+      test_eyebrow:'In their words', test_title:'Voices from the river',
+      sauna_eyebrow:'Sauna & rest', sauna_title:'The warmth after a day on the river',
+      sauna_text:'After hours in the water there is nothing better than the sauna. Sit down, feel the heat spread, and look out over the evening light.',
+      sauna_note:'The sauna is booked together with your stay — just let us know and we’ll arrange it.',
+      occ_eyebrow:'Special occasions', occ_title:'Something to celebrate?',
+      occ_text:'Marking a birthday, an anniversary, or gathering a small group for an outing? We can prepare cooked meals and small celebrations — all arranged in advance.',
+      occ_cta:'Get in touch',
+      gal_eyebrow:'Gallery', gal_title:'Life by the Ammerån',
+      loc_eyebrow:'Getting here', loc_title:'How to reach us',
+      loc_text:'From Sundsvall, take the E14 and then road 86/87 towards Bispgården and Hammarstrand. The final stretch brings you down into the Ammerån valley to Överammer.',
+      con_eyebrow:'Contact & booking', con_title:'Send an enquiry',
+      con_intro:'Tell us which dates you’re interested in and how many you are, and we’ll get back to you with availability and pricing.',
+      con_response:'We reply within 24 hours — with no obligation.',
+      con_name:'Name', con_email:'Email', con_dates:'Preferred dates', con_guests:'Number of guests', con_message:'Message', con_send:'Send enquiry',
+      con_thanksTitle:'Thank you for your enquiry!', con_thanksText:'We’ll be in touch within 24 hours.',
+      foot_tag:'Fly fishing on the Ammerån, in harmony with nature.', foot_rights:'All rights reserved.',
+      quick:'Contact us'
+    };
+    const t = lang === 'sv' ? SV : EN;
+
+    const heroFacts = lang === 'sv'
+      ? ['2 stugor vid vattnet','Guidning ingår','Bastu vid ån','Midnattssol']
+      : ['2 cabins by the water','Guiding included','Sauna by the river','Midnight sun'];
+
+    const valueProps = lang === 'sv' ? [
+      { icon:'hook', title:'Personlig guidning', text:'Värden tar dig till de mest beprövade platserna längs Ammerån.' },
+      { icon:'cabin', title:'Stugor vid vattnet', text:'Somna till forsens ljud, vakna med ån utanför fönstret.' },
+      { icon:'sauna', title:'Bastu efter fisket', text:'Värmen vid vattnet när fiskedagen är slut.' },
+      { icon:'moon', title:'Midnattssol', text:'Fiska långt in på de ljusa sommarnätterna.' }
+    ] : [
+      { icon:'hook', title:'Personal guiding', text:'Your host takes you to the most proven spots along the Ammerån.' },
+      { icon:'cabin', title:'Cabins by the water', text:'Fall asleep to the rapids, wake with the river outside the window.' },
+      { icon:'sauna', title:'Sauna after fishing', text:'The warmth by the water when the fishing day is done.' },
+      { icon:'moon', title:'Midnight sun', text:'Fish far into the long, light summer nights.' }
+    ];
+    const iconPaths = {
+      hook: ['M14 3.5h2.5A3.5 3.5 0 0 1 20 7v6.5a6 6 0 0 1-12 0V12','M8 15.2a2.6 2.6 0 0 0 5.2 0V12','M14 3.5l-2 2 2 2','M8 18.5v2.5'],
+      cabin: ['M3 10.5 12 4l9 6.5','M5 9.5V20h14V9.5','M9.5 20v-5.5h5V20','M8 4.5 5 6.7'],
+      sauna: ['M9 3.2s1.4 1.7 0 3.6','M13 3.2s1.4 1.7 0 3.6','M4 11h16','M5 11v4.5A4.5 4.5 0 0 0 9.5 20h5a4.5 4.5 0 0 0 4.5-4.5V11','M15.5 14.5h1.5'],
+      moon: ['M20.5 14.2A8.2 8.2 0 1 1 9.8 3.5a6.4 6.4 0 0 0 10.7 10.7z','M18 4.5l.5 1.5L20 6.5l-1.5.5L18 8.5l-.5-1.5L16 6.5l1.5-.5z'],
+      fire: ['M12 3.2c1.2 3.2-2.2 4.3-2.2 7.4a2.2 2.2 0 0 0 4.4 0c0-.8-.2-1.4-.5-2 1.6 1 2.8 2.9 2.8 5.1a6.5 6.5 0 0 1-13 0c0-2.3 1.2-3.6 2.4-4.8','M12 20.5a3 3 0 0 0 3-3c0-1.6-1.4-2.4-3-4.5'],
+      wifi: ['M3.5 8.5a14 14 0 0 1 17 0','M6.5 12a9.5 9.5 0 0 1 11 0','M9.5 15.5a5 5 0 0 1 5 0','M12 19h.01'],
+      meal: ['M6 3v6.5a2 2 0 0 0 4 0V3','M8 9.5V21','M16.5 3c-1.7 0-2.8 2.2-2.8 5.3s1.1 4.2 2.8 4.2','M16.5 12.5V21'],
+      car: ['M5 13l1.6-5.3A2.2 2.2 0 0 1 8.7 6h6.6a2.2 2.2 0 0 1 2.1 1.7L19 13','M4.5 13h15a1.5 1.5 0 0 1 1.5 1.5V18H3v-3.5A1.5 1.5 0 0 1 4.5 13z','M7 21v-3','M17 21v-3','M7 15.5h1.5','M15.5 15.5H17']
+    };
+    const valuePropsWithSvg = valueProps.map(v => ({
+      ...v,
+      iconSvg: React.createElement('svg', { width:34, height:34, viewBox:'0 0 24 24', fill:'none', stroke:'#7fc0b6', strokeWidth:1.4, strokeLinecap:'round', strokeLinejoin:'round' },
+        iconPaths[v.icon].map((d, i) => React.createElement('path', { key:i, d })))
+    }));
+
+    /* TODO: zameniti pravim kapacitetom i cenama vlasnika */
+    const cabin1 = lang === 'sv'
+      ? { name:'Stugan Öring', badge:'Populärast', capacity:'2–4 gäster', price:'fr. 1 800 kr', photo:'[ foto: Stugan Öring ]',
+          desc:'Vår stuga närmast ån, med panoramafönster mot vattnet och en veranda gjord för morgonkaffet innan första kastet. Ett fullt utrustat pentry gör det enkelt att laga en enkel måltid efter en lång dag vid vattnet.',
+          feats:['Panoramafönster mot ån','Utrustat pentry','Veranda vid vattnet'] }
+      : { name:'Öring Cabin', badge:'Most popular', capacity:'2–4 guests', price:'fr. 1 800 kr', photo:'[ photo: Öring Cabin ]',
+          desc:'Our cabin closest to the river, with panoramic windows to the water and a porch made for morning coffee before the first cast. A fully equipped kitchenette makes it easy to cook a simple meal after a long day by the water.',
+          feats:['Panoramic river windows','Equipped kitchenette','Porch by the water'] };
+    const cabin2 = lang === 'sv'
+      ? { name:'Stugan Harr', badge:'För sällskapet', capacity:'4–6 gäster', price:'fr. 2 400 kr', photo:'[ foto: Stugan Harr ]',
+          desc:'Rymligare stuga för fiskesällskapet, med kök, matplats och kort promenad ner till de bästa fiskeplatserna. Med plats för hela sällskapet samlas ni naturligt kring matbordet efter dagens fiske.',
+          feats:['Kök & matplats','Nära fiskeplatserna','Plats för sällskapet'] }
+      : { name:'Harr Cabin', badge:'For the party', capacity:'4–6 guests', price:'fr. 2 400 kr', photo:'[ photo: Harr Cabin ]',
+          desc:'A roomier cabin for the fishing party, with kitchen, dining space and a short walk down to the best fishing spots. With room for the whole group, you naturally gather around the table after the day’s fishing.',
+          feats:['Kitchen & dining','Close to the fishing','Room for the party'] };
+
+    const amenities = lang === 'sv' ? [
+      { icon:'fire', label:'Bastu vid vattnet' },
+      { icon:'wifi', label:'WiFi i stugorna' },
+      { icon:'hook', label:'Flugfiskeguidning till bästa platserna' },
+      { icon:'meal', label:'Måltider på förbeställning' },
+      { icon:'car', label:'Parkering vid stugorna' }
+    ] : [
+      { icon:'fire', label:'Sauna by the water' },
+      { icon:'wifi', label:'WiFi in the cabins' },
+      { icon:'hook', label:'Fly-fishing guiding to the best spots' },
+      { icon:'meal', label:'Meals on pre-order' },
+      { icon:'car', label:'Parking at the cabins' }
+    ];
+
+    const amenitiesWithSvg = amenities.map(a => ({
+      ...a,
+      iconSvg: React.createElement('svg', { width:34, height:34, viewBox:'0 0 24 24', fill:'none', stroke:'#7fc0b6', strokeWidth:1.4, strokeLinecap:'round', strokeLinejoin:'round' },
+        iconPaths[a.icon].map((d, i) => React.createElement('path', { key:i, d })))
+    }));
+
+    const fish = lang === 'sv' ? [
+      { sv:'Öring', en:'Brown trout', note:'Ammeråns signaturfisk — stark och vaksam.', photo:'fish-oring.jpg' },
+      { sv:'Harr', en:'Grayling', note:'Vanlig i strömmarna, tacksam på fluga.', photo:'fish-harr.jpg' },
+      { sv:'Röding', en:'Arctic char', note:'Uppe i fjällens klara tjärnar.', photo:'fish-roding.jpg' },
+      { sv:'Gädda', en:'Pike', note:'I de lugnare, nedre partierna.', photo:'fish-gadda.jpg' }
+    ] : [
+      { sv:'Öring', en:'Brown trout', note:'The Ammerån’s signature fish — strong and wary.', photo:'fish-oring.jpg' },
+      { sv:'Harr', en:'Grayling', note:'Common in the currents, a joy on the fly.', photo:'fish-harr.jpg' },
+      { sv:'Röding', en:'Arctic char', note:'Up in the clear mountain tarns.', photo:'fish-roding.jpg' },
+      { sv:'Gädda', en:'Pike', note:'In the calmer, lower stretches.', photo:'fish-gadda.jpg' }
+    ];
+
+    const rules = lang === 'sv' ? [
+      'Del av ån är flugfiske med hullingfria flugor (catch & release).',
+      'Fiskekort/tillstånd krävs — vi hjälper dig att lösa dem.',
+      'Flugfiskesträckan öppnar kring midsommar.'
+    ] : [
+      'Part of the river is fly fishing with barbless flies (catch & release).',
+      'A fishing permit is required — we’ll help you sort it out.',
+      'The fly-only stretch opens around midsummer.'
+    ];
+
+    /* TODO: zameniti pravim recenzijama gostiju */
+    const testimonials = lang === 'sv' ? [
+      { quote:'Det bästa strömfisket jag upplevt i Sverige. Tystnaden och guidningen gjorde veckan.', name:'Lars', meta:'flugfiskare, Tyskland', avatar:'avatar-1.webp' },
+      { quote:'Stugan låg precis vid vattnet — vi fiskade morgon och midnatt. Kommer tillbaka.', name:'Johan', meta:'Stockholm', avatar:'avatar-2.webp' },
+      { quote:'Personligt, äkta och full koll på var fisken står. En dröm för en flugfiskare.', name:'Mattias', meta:'Göteborg', avatar:'avatar-3.webp' }
+    ] : [
+      { quote:'The best river fishing I’ve had in Sweden. The silence and the guiding made the week.', name:'Lars', meta:'Germany', avatar:'avatar-1.webp' },
+      { quote:'The cabin was right on the water — we fished morning and midnight. We’ll be back.', name:'Johan', meta:'Stockholm', avatar:'avatar-2.webp' },
+      { quote:'Personal, genuine and a real feel for where the fish are. A dream for a fly fisher.', name:'Mattias', meta:'Gothenburg', avatar:'avatar-3.webp' }
+    ];
+
+    const gallery = lang === 'sv'
+      ? [{label:'reka',photo:'gal-river.jpg'},{label:'stuga',photo:'gal-cabin.jpg'},{label:'bastu',photo:'gal-sauna.jpg'},{label:'ulov / öring',photo:'gal-catch.jpg'},{label:'natur',photo:'gal-nature.jpg'}]
+      : [{label:'the river',photo:'gal-river.jpg'},{label:'cabin',photo:'gal-cabin.jpg'},{label:'sauna',photo:'gal-sauna.jpg'},{label:'the catch',photo:'gal-catch.jpg'},{label:'nature',photo:'gal-nature.jpg'}];
+
+    const activeLang = 'background:#f4f1ea;color:#28342e;border:none;padding:6px 13px;font-size:12px;font-weight:700;cursor:pointer;letter-spacing:.5px';
+    const idleLang = 'background:transparent;color:#d7e2dc;border:none;padding:6px 13px;font-size:12px;font-weight:500;cursor:pointer;letter-spacing:.5px';
+
+    return {
+      t, lang, heroFacts, valueProps: valuePropsWithSvg, cabin1, cabin2, amenities: amenitiesWithSvg, fish: fish.map(x=>({...x, noPhoto: !x.photo})), rules, testimonials: testimonials.map(x=>({...x, initial:(x.name||' ').trim().charAt(0)})), gallery: gallery.map(x=>({...x, noPhoto: !x.photo, open: x.photo ? this.openLightbox(x.photo) : null})),
+      cabin1Slide: this.carousel(['camp-1.jpg','cabin-porch.jpg','cabin-interior.jpg','cabin-bedroom.jpg'], this.state.cab1, (i)=>()=>this.setState({ cab1:i })),
+      cabin2Slide: this.carousel(['cabin2-8.jpg','cabin2-2.jpg','cabin2-4.jpg','cabin2-3.jpg','cabin2-5.jpg','cabin2-6.jpg'], this.state.cab2, (i)=>()=>this.setState({ cab2:i })),
+      setSv: this.setLang('sv'), setEn: this.setLang('en'),
+      svBtnStyle: lang==='sv' ? activeLang : idleLang,
+      enBtnStyle: lang==='en' ? activeLang : idleLang,
+      submitted: this.state.submitted, notSubmitted: !this.state.submitted,
+      submit: this.submit,
+      lightbox: this.state.lightbox, closeLightbox: this.closeLightbox,
+      fName:this.state.form.name, fEmail:this.state.form.email, fDates:this.state.form.dates, fGuests:this.state.form.guests, fMessage:this.state.form.message,
+      upName:this.up('name'), upEmail:this.up('email'), upDates:this.up('dates'), upGuests:this.up('guests'), upMessage:this.up('message'),
+      showCal:this.state.showCal, openCal:this.openCal, closeCal:this.closeCal,
+      mobMenu:this.state.mobMenu, toggleMenu:this.toggleMenu, closeMenu:this.closeMenu,
+      calTitle:'August 2026',
+      calHint: this.state.rangeStart!=null && this.state.rangeEnd==null ? 'Select end date' : 'Select arrival & departure',
+      calWeekdays:['Mo','Tu','We','Th','Fr','Sa','Su'],
+      calCells:(()=>{
+        const lead=(new Date(2026,7,1).getDay()+6)%7;
+        const cells=[];
+        const rs=this.state.rangeStart, re=this.state.rangeEnd;
+        for(let i=0;i<lead;i++) cells.push({ label:'', empty:true, pick:()=>{}, style:'background:transparent;border:none' });
+        for(let d=1;d<=31;d++){
+          const inRange = rs!=null && re!=null && d>=rs && d<=re;
+          const isEnd = d===rs || d===re;
+          const bg = isEnd ? '#bf5a3b' : (inRange ? 'rgba(191,90,59,0.25)' : 'transparent');
+          const col = (isEnd||inRange) ? '#fff' : '#dbe6df';
+          cells.push({ label:String(d), empty:false, pick:this.pickDay(d),
+            style:'background:'+bg+';color:'+col+';border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:8px 0;font-size:13px;cursor:pointer;font-family:inherit' });
+        }
+        return cells;
+      })()
+    };
+  }
+}
+</script>
+</body>
+</html>
